@@ -1,29 +1,44 @@
 import type { ButtonHTMLAttributes } from "react";
 import { cn } from "../libs/utils";
 
-type ButtonVariant = "add-ingredient" | "get-recipe";
+type ButtonVariant = "primary" | "secondary" | "danger" | "warning" | "ghost";
+type ButtonSize = "default" | "sm" | "lg" | "icon";
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
     variant?: ButtonVariant;
+    size?: ButtonSize;
 }
 
-export default function Button({ children, variant = "add-ingredient", className, ...rest }: ButtonProps) {
+export default function Button({
+    children,
+    variant = "primary",
+    size = "default",
+    className,
+    ...rest
+}: ButtonProps) {
     const baseStyle =
-        "font-[Inter] w-full sm:w-auto sm:min-w-28 sm:max-w-xs text-[#FAFAF8] text-sm font-medium rounded-md truncate";
+        "inline-flex items-center justify-center font-[Inter] text-sm font-medium rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 disabled:opacity-50 disabled:pointer-events-none";
 
     const variants: Record<ButtonVariant, string> = {
-        "add-ingredient":
-            "before:content-['+'] before:mr-1 bg-[#141413] px-[35.5px] py-2.25 ",
-        "get-recipe": "bg-[#D17557] px-4.25 py-2.25",
+        primary: "bg-[#D17557] text-[#FAFAF8] hover:bg-[#D17557]/80",
+        secondary: "bg-[#141413] text-[#FAFAF8] hover:bg-[#141413]/80",
+        danger: "bg-red-400 text-white hover:bg-red-400/80",
+        warning: "bg-amber-500 text-white hover:bg-amber-500/90",
+        ghost: "bg-transparent text-[#141413] hover:bg-gray-100",
+    };
+
+    const sizes: Record<ButtonSize, string> = {
+        default: "h-10 px-4 py-2",
+        sm: "h-9 px-3",
+        lg: "h-11 px-8",
+        icon: "h-10 w-10 p-0",
     };
 
     return (
-        <button className={cn(
-            "hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500",
-            baseStyle,
-            variants[variant],
-            className
-        )} {...rest}>
+        <button
+            className={cn(baseStyle, variants[variant], sizes[size], className)}
+            {...rest}
+        >
             {children}
         </button>
     );

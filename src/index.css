@@ -16,6 +16,10 @@
         0px 1px 3px 0px rgba(0, 0, 0, 0.1), 0px 1px 2px 0px rgba(0, 0, 0, 0.06);
 }
 
+html {
+    scrollbar-gutter: stable both-edges;
+}
+
 /* ─── 2. BASE DEFAULTS (what Preflight left blank) ───────────────── */
 @layer base {
     body {
@@ -53,3 +57,11 @@
 @utility flex-center-row {
     @apply flex justify-center items-center;
 }
+
+/*@utility material-symbols-outlined {
+    font-variation-settings:
+        "FILL" 0,
+        "wght" 400,
+        "GRAD" 0,
+        "opsz" 18;
+}*/
